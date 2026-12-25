@@ -8,7 +8,7 @@ This repository documents my progress from foundational concepts to practical im
 
 | # | Project | Focus | Status |
 |---|---|---|---|
-| 01 | [Vehicle CO2 Prediction](./01-Vehicle-CO2-Prediction/) | Tabular regression with a Keras neural network | In progress |
+| 01 | [Vehicle CO2 Prediction](./01-Vehicle-CO2-Prediction/) | Tabular regression with Keras neural networks and MLPs | Training implemented; evaluation pending |
 
 ## Tech Stack
 
