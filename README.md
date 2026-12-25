@@ -24,7 +24,6 @@ This repository documents my progress from foundational concepts to practical im
 Deep-Learning-Projects/
 ├── 01-Vehicle-CO2-Prediction/
 │   ├── vehicle-co2-prediction.ipynb
-│   ├── co2.csv
 │   └── README.md
 └── README.md
 ```
