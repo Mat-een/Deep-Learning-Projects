@@ -1,65 +1,95 @@
 # Vehicle CO2 Prediction
 
-My first practical project while learning **Deep Learning**. In this notebook, I explore a vehicle dataset, prepare a tabular regression task, and define an initial neural network using Keras.
+My first practical project while learning **Deep Learning**. This notebook explores a vehicle dataset and builds neural networks for a tabular regression task using Keras.
 
-> **Status: In progress.** The notebook currently covers data inspection, feature/target separation, a train-test split, and model definition. Model compilation is unfinished; training and evaluation have not been performed.
+## Project Overview
+
+The goal is to use three vehicle-related input features to predict the target value in the `out1` column.
+
+The notebook currently follows this workflow:
+
+1. Load the dataset with Pandas.
+2. Inspect the first rows, dataset dimensions, data types, and missing values.
+3. Separate the input features (`X`) from the target (`y`).
+4. Split the data into training and testing sets (80/20) using `random_state=88`.
+5. Build and compile a basic Sequential neural network.
+6. Train the first model for 200 epochs.
+7. Build a deeper neural network named `MLP`, with four hidden Dense layers of 256 units each and ReLU activation.
+8. Compile and train the deeper model for 200 epochs.
 
 ## Dataset
 
-The original `co2.csv` dataset is not included in this repository yet. Place the original dataset in this folder before running the notebook.
+The notebook expects a file named `co2.csv` in the same directory as the notebook.
+
+The dataset contains **500 rows and 4 columns**:
 
 | Column | Role |
 |---|---|
 | `engine` | Input feature |
-| `cylandr` | Input feature (original dataset spelling) |
+| `cylandr` | Input feature (original column spelling) |
 | `fuelcomb` | Input feature |
-| `out1` | Target variable; its exact meaning and unit have not yet been confirmed |
+| `out1` | Regression target |
 
-The notebook checks the dataset shape, data types, and missing values.
+The notebook's missing-value check reports no missing values in the inspected dataset. The exact meaning and unit of `out1` should be confirmed from the dataset's original source before interpreting predictions.
 
-## Work completed
+**Dataset file:** Not currently included in this repository. Add the original `co2.csv` file to this folder to make the notebook runnable from a fresh clone.
 
-1. Loaded the CSV dataset with Pandas.
-2. Inspected sample rows, dimensions, data types, and missing values.
-3. Separated the input features (`X`) and target (`y`).
-4. Split the data into training and testing sets (80/20) with `random_state=88`.
-5. Defined a Keras Sequential model with:
-   - One hidden Dense layer containing 1,026 units and ReLU activation.
-   - One Dense output unit for the regression target.
-6. Started configuring the model with the Adam optimizer.
+## Models
 
-## Libraries
+### 1. Initial neural network
+
+- Input: 3 features
+- Hidden layer: 1,026 units, ReLU activation
+- Output layer: 1 unit
+- Optimizer: Adam
+- Loss: Mean Squared Error (MSE)
+- Training: 200 epochs
+
+### 2. Deeper MLP
+
+- Input: 3 features
+- Four hidden Dense layers, each with 256 units and ReLU activation
+- Output layer: 1 unit
+- Optimizer: Adam
+- Loss: Mean Squared Error (MSE)
+- Training: 200 epochs
+
+## Technologies
 
 - Python
 - Pandas
 - Scikit-learn
-- TensorFlow / Keras
+- Keras / TensorFlow
 - Jupyter Notebook
 
-## Run locally
+## Run the Project
 
-Install the dependencies:
+Install the required packages:
 
 ```bash
 pip install pandas scikit-learn tensorflow jupyter
 ```
 
-Launch Jupyter from this project directory:
+Place `co2.csv` beside the notebook, then launch Jupyter:
 
 ```bash
 jupyter notebook
 ```
 
-Open `vehicle-co2-prediction.ipynb` and run the cells in order. Keep `co2.csv` in the same directory as the notebook.
+Open `vehicle-co2-prediction.ipynb` and run the cells in order.
 
-## Next steps
+## Current Scope and Next Steps
 
-- Confirm the meaning and unit of the `out1` target.
-- Complete `model.compile()` with an appropriate regression loss.
-- Train the network using `model.fit()`.
-- Evaluate performance on the test set with suitable regression metrics.
-- Compare predictions with actual values and iterate on the model.
+The notebook demonstrates model construction and training. It does **not yet include a proper evaluation of the models on the held-out test set**, nor a comparison of their predictive performance.
 
-## Learning note
+Planned next steps:
 
-This is an early learning exercise, not a finished or validated predictive model. The purpose is to document my first steps in building neural networks for tabular regression and to improve the implementation as I learn.
+- Evaluate both models on `X_test` and `y_test`.
+- Compare their performance using regression metrics such as MAE, MSE, RMSE, and R².
+- Visualize actual versus predicted values.
+- Confirm the meaning and unit of the target column.
+- Consider feature scaling and model architecture improvements.
+
+## Learning Purpose
+
+This project documents my first hands-on steps with neural networks and multilayer perceptrons for regression. It is an evolving learning project, and I will update it as I develop my understanding of model training and evaluation.
