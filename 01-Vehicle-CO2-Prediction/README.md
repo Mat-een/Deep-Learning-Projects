@@ -6,7 +6,7 @@ My first practical project while learning **Deep Learning**. In this notebook, I
 
 ## Dataset
 
-The `co2.csv` file contains 500 rows and 4 columns.
+The original `co2.csv` dataset is not included in this repository yet. Place the original dataset in this folder before running the notebook.
 
 | Column | Role |
 |---|---|
@@ -15,7 +15,7 @@ The `co2.csv` file contains 500 rows and 4 columns.
 | `fuelcomb` | Input feature |
 | `out1` | Target variable; its exact meaning and unit have not yet been confirmed |
 
-The notebook checks the dataset shape, data types, and missing values. The inspected dataset has no missing values.
+The notebook checks the dataset shape, data types, and missing values.
 
 ## Work completed
 
